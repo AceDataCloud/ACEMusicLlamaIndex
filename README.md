@@ -14,3 +14,5 @@ The package exposes native tools for ideas, custom lyrics and titles, reference 
 ## Distribution
 
 Publishing a reviewed GitHub release with a matching `vX.Y.Z` tag builds and attaches the wheel and source archive after the offline tests pass. The package can also be built from the checkout.
+
+Reference asset tools require `acedatacloud>=2026.11.29.0`, which this package installs. Import a MIDI file or video, save the original task ID, and pass the delivered asset ID and type to v1.1 idea generation. Existing image assets can be retrieved or listed for free. Image imports and new image-based song requests temporarily return HTTP 503.

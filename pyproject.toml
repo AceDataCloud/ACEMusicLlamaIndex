@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "llama-index-tools-acemusic-acedatacloud"
-version = "0.1.0"
+version = "0.2.0"
 description = "ACE Music by Ace Data Cloud: native LlamaIndex music generation and task retrieval tools"
 readme = "README.md"
 requires-python = ">=3.10,<4"
@@ -19,7 +19,7 @@ classifiers = [
   "Topic :: Multimedia :: Sound/Audio",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
-dependencies = ["acedatacloud>=2026.11.18.1", "llama-index-core>=0.14.25,<0.15"]
+dependencies = ["acedatacloud>=2026.11.29.0", "llama-index-core>=0.14.25,<0.15"]
 
 [project.urls]
 Homepage = "https://github.com/AceDataCloud/ACEMusicLlamaIndex"
