@@ -1,0 +1,31 @@
+name: Publish reviewed ACE Music release to PyPI
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published GitHub release tag
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - name: Download the published wheel and source archive
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease --jq '.isDraft or .isPrerelease')" = false
+          version="${RELEASE_TAG#v}"
+          prefix="llama_index_tools_acemusic_acedatacloud-$version"
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$prefix-py3-none-any.whl" --pattern "$prefix.tar.gz" --dir dist
+          test -f "dist/$prefix-py3-none-any.whl"
+          test -f "dist/$prefix.tar.gz"
+      - name: Publish using the existing organization publisher
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          password: ${{ secrets.PYPI_TOKEN }}
