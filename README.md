@@ -1,12 +1,16 @@
 # ACE Music for LlamaIndex
 
-Install the published GitHub wheel with Python 3.10 or later.
+Install the package with Python 3.10 or later.
 
 ```sh
-python -m pip install 'https://github.com/AceDataCloud/ACEMusicLlamaIndex/releases/download/v0.2.0/llama_index_tools_acemusic_acedatacloud-0.2.0-py3-none-any.whl'
+python -m pip install llama-index-tools-acemusic-acedatacloud
 ```
 
-Set `ACEDATACLOUD_API_TOKEN` to your private [application key](https://platform.acedata.cloud/console/applications).
+Copy your [application key](https://platform.acedata.cloud/console/applications) and set it in the environment that runs LlamaIndex.
+
+```sh
+export ACEDATACLOUD_API_TOKEN="YOUR_APPLICATION_API_KEY"
+```
 
 ```python
 from llama_index.tools.acemusic_acedatacloud import AceMusicToolSpec
